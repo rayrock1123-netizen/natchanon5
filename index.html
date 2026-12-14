@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ห้องสมุดวิทยาลัย | Cosmic Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="stars"></div>
+  <div class="shooting-stars">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-badge">🌌 COLLEGE LIBRARY • UNIVERSE</div>
+      <h1>ห้องสมุดวิทยาลัย</h1>
+      <p class="subtitle">เปิดจักรวาลแห่งการเรียนรู้ หนังสือ และสื่อดิจิทัลไร้ขีดจำกัด</p>
+      <nav class="nav">
+        <a href="#home" class="active">หน้าแรก</a>
+        <a href="#books">หนังสือ</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="home">
+      <div class="card-icon">🚀</div>
+      <h2>ยินดีต้อนรับ</h2>
+      <p>ยินดีต้อนรับสู่ห้องสมุดวิทยาลัย แหล่งเรียนรู้สำหรับนักศึกษา พร้อมบริการยืม-คืนหนังสือ ห้องอ่านหนังสือ และฐานข้อมูลออนไลน์</p>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ค้นหาชื่อหนังสือ หรือหมวดหมู่...">
+        <button type="button" id="searchBtn">ค้นหา</button>
+      </div>
+      <p id="searchStatus" class="search-status"></p>
+    </section>
+
+    <section class="card" id="books">
+      <div class="card-icon">🪐</div>
+      <h2>หนังสือแนะนำ</h2>
+      <p>คลิกที่รายการหนังสือเพื่อดูรายละเอียดและสถานะการยืม</p>
+      <ul class="book-list" id="bookList">
+        <li data-title="พื้นฐานการเขียนโปรแกรมและไมโครคอนโทรลเลอร์" data-category="เทคโนโลยี" data-author="อ.สมชาย ใจดี" data-status="พร้อมให้ยืม (ชั้น 2 โซน A)" data-desc="คู่มือเริ่มต้นเขียนโค้ดภาษา C และ Python สำหรับบอร์ดไมโครคอนโทรลเลอร์ พร้อมตัวอย่างวงจรจริง">
+          <span class="tag tag-purple">เทคโนโลยี</span>
+          <strong>พื้นฐานการเขียนโปรแกรมและไมโครคอนโทรลเลอร์</strong>
+        </li>
+        <li data-title="UI/UX Design สำหรับนักพัฒนาเว็บยุคใหม่" data-category="การออกแบบ" data-author="น.ส.พิมพ์ชนก สว่างวงศ์" data-status="พร้อมให้ยืม (ชั้น 2 โซน B)" data-desc="แนวทางการออกแบบเว็บไซต์ให้สวยงาม ใช้งานง่าย การเลือกคู่สี และการจัดวางเลย์เอาต์สมัยใหม่">
+          <span class="tag tag-cyan">การออกแบบ</span>
+          <strong>UI/UX Design สำหรับนักพัฒนาเว็บยุคใหม่</strong>
+        </li>
+        <li data-title="ดาราศาสตร์เบื้องต้นและความลับของจักรวาล" data-category="วิทยาศาสตร์" data-author="ดร.ณัฐพล ดาราวิทย์" data-status="ถูกยืมอยู่ (คืนวันที่ 18 ธ.ค.)" data-desc="สำรวจระบบสุริยะ เนบิวลา หลุมดำ และวิวัฒนาการของดวงดาวในเอกภพ">
+          <span class="tag tag-pink">วิทยาศาสตร์</span>
+          <strong>ดาราศาสตร์เบื้องต้นและความลับของจักรวาล</strong>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer" id="about">
+    <p>© 2026 ห้องสมุดวิทยาลัย | เปิดให้บริการ จันทร์ - ศุกร์ เวลา 08:00 - 17:00 น.</p>
+  </footer>
+
+  <!-- ป๊อปอัปแสดงรายละเอียดหนังสือ -->
+  <div class="modal-backdrop" id="bookModal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" id="closeModal">✕</button>
+      <span class="tag tag-purple" id="modalCategory">หมวดหมู่</span>
+      <h3 id="modalTitle">ชื่อหนังสือ</h3>
+      <p class="modal-meta"><strong>ผู้แต่ง:</strong> <span id="modalAuthor"></span></p>
+      <p class="modal-meta"><strong>สถานะ:</strong> <span id="modalStatus"></span></p>
+      <p class="modal-desc" id="modalDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const searchStatus = document.getElementById('searchStatus');
+    const bookItems = document.querySelectorAll('#bookList li');
+
+    const modal = document.getElementById('bookModal');
+    const closeModal = document.getElementById('closeModal');
+
+    function filterBooks() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      let foundCount = 0;
+
+      bookItems.forEach(item => {
+        const title = item.dataset.title.toLowerCase();
+        const category = item.dataset.category.toLowerCase();
+        if (title.includes(keyword) || category.includes(keyword)) {
+          item.style.display = 'flex';
+          foundCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (keyword === '') {
+        searchStatus.textContent = '';
+      } else if (foundCount > 0) {
+        searchStatus.textContent = `พบหนังสือที่ตรงกัน ${foundCount} เล่ม`;
+      } else {
+        searchStatus.textContent = 'ไม่พบหนังสือที่ค้นหา ลองคำอื่นดูนะครับ';
+      }
+    }
+
+    searchBtn.addEventListener('click', filterBooks);
+    searchInput.addEventListener('input', filterBooks);
+
+    bookItems.forEach(item => {
+      item.addEventListener('click', () => {
+        document.getElementById('modalCategory').textContent = item.dataset.category;
+        document.getElementById('modalTitle').textContent = item.dataset.title;
+        document.getElementById('modalAuthor').textContent = item.dataset.author;
+        document.getElementById('modalStatus').textContent = item.dataset.status;
+        document.getElementById('modalDesc').textContent = item.dataset.desc;
+        modal.classList.add('show');
+      });
+    });
+
+    closeModal.addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('show');
+    });
+  </script>
+
+</body>
+</html>
